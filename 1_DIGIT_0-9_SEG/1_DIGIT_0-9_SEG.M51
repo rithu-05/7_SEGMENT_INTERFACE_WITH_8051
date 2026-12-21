@@ -1,0 +1,107 @@
+BL51 BANKED LINKER/LOCATER V6.22                                                        12/20/2026  17:33:27  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE 1_DIGIT_0-9_SEG.obj TO 1_DIGIT_0-9_SEG
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  1_DIGIT_0-9_SEG.obj (1_DIGIT_0_9_SEG)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C_STARTUP)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?COPY)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?SLCMP)
+
+
+LINK MAP OF MODULE:  1_DIGIT_0-9_SEG (1_DIGIT_0_9_SEG)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     000CH     UNIT         _DATA_GROUP_
+            IDATA   0014H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     010CH     UNIT         ?C?LIB_CODE
+            CODE    090CH     0039H     UNIT         ?PR?MAIN?1_DIGIT_0_9_SEG
+            CODE    0945H     001AH     UNIT         ?PR?DELAY?1_DIGIT_0_9_SEG
+            CODE    095FH     000CH     UNIT         ?C_C51STARTUP
+            CODE    096BH     000AH     UNIT         ?CO?1_DIGIT_0_9_SEG
+
+
+
+OVERLAY MAP OF MODULE:   1_DIGIT_0-9_SEG (1_DIGIT_0_9_SEG)
+
+
+SEGMENT                             DATA_GROUP 
+  +--> CALLED SEGMENT             START    LENGTH
+-------------------------------------------------
+?C_C51STARTUP                     -----    -----
+  +--> ?PR?MAIN?1_DIGIT_0_9_SEG
+
+?PR?MAIN?1_DIGIT_0_9_SEG          0008H    000CH
+  +--> ?CO?1_DIGIT_0_9_SEG
+  +--> ?PR?DELAY?1_DIGIT_0_9_SEG
+
+
+
+SYMBOL TABLE OF MODULE:  1_DIGIT_0-9_SEG (1_DIGIT_0_9_SEG)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        1_DIGIT_0_9_SEG
+  C:0000H         SYMBOL        _ICE_DUMMY_
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/20/2026  17:33:27  PAGE 2
+
+
+  D:00A0H         PUBLIC        P2
+  C:0945H         PUBLIC        delay
+  C:090CH         PUBLIC        main
+  C:096BH         SYMBOL        _?ix1000
+  -------         PROC          MAIN
+  -------         DO            
+  D:0008H         SYMBOL        seg
+  -------         DO            
+  D:0012H         SYMBOL        i
+  -------         ENDDO         
+  -------         ENDDO         
+  C:090CH         LINE#         3
+  C:090CH         LINE#         4
+  C:091FH         LINE#         5
+  C:091FH         LINE#         7
+  C:0924H         LINE#         8
+  C:092FH         LINE#         9
+  C:0932H         LINE#         10
+  -------         ENDPROC       MAIN
+  -------         PROC          DELAY
+  -------         DO            
+  D:0082H         SYMBOL        j
+  -------         ENDDO         
+  C:0945H         LINE#         13
+  C:0945H         LINE#         15
+  C:095EH         LINE#         16
+  -------         ENDPROC       DELAY
+  -------         ENDMOD        1_DIGIT_0_9_SEG
+
+  -------         MODULE        ?C?COPY
+  C:08D0H         PUBLIC        ?C?COPY
+  -------         ENDMOD        ?C?COPY
+
+  -------         MODULE        ?C?SLCMP
+  C:08F6H         PUBLIC        ?C?SLCMP
+  -------         ENDMOD        ?C?SLCMP
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 005DH BYTE ( 4%) *
+******************************************************************************
+
+Program Size: data=21.0 xdata=0 code=376
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

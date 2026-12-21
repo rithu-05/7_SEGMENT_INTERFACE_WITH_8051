@@ -1,0 +1,127 @@
+BL51 BANKED LINKER/LOCATER V6.22                                                        12/20/2026  22:20:50  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE 2_digit_0_99_rev.obj TO 2_digit_0_99_rev
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  2_digit_0_99_rev.obj (2_DIGIT_0_99_REV)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C_STARTUP)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?COPY)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?SIDIV)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?UIDIV)
+
+
+LINK MAP OF MODULE:  2_digit_0_99_rev (2_DIGIT_0_99_REV)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     000EH     UNIT         _DATA_GROUP_
+            IDATA   0016H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     0181H     UNIT         ?C?LIB_CODE
+            CODE    0981H     0079H     UNIT         ?PR?MAIN?2_DIGIT_0_99_REV
+            CODE    09FAH     000FH     UNIT         ?PR?DELAY?2_DIGIT_0_99_REV
+            CODE    0A09H     000CH     UNIT         ?C_C51STARTUP
+            CODE    0A15H     000AH     UNIT         ?CO?2_DIGIT_0_99_REV
+
+
+
+OVERLAY MAP OF MODULE:   2_digit_0_99_rev (2_DIGIT_0_99_REV)
+
+
+SEGMENT                              DATA_GROUP 
+  +--> CALLED SEGMENT              START    LENGTH
+--------------------------------------------------
+?C_C51STARTUP                      -----    -----
+  +--> ?PR?MAIN?2_DIGIT_0_99_REV
+
+?PR?MAIN?2_DIGIT_0_99_REV          0008H    000EH
+  +--> ?CO?2_DIGIT_0_99_REV
+  +--> ?PR?DELAY?2_DIGIT_0_99_REV
+
+
+
+SYMBOL TABLE OF MODULE:  2_digit_0_99_rev (2_DIGIT_0_99_REV)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        2_DIGIT_0_99_REV
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/20/2026  22:20:50  PAGE 2
+
+
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  C:09FAH         PUBLIC        delay
+  B:00B0H.0       PUBLIC        d1
+  B:00B0H.1       PUBLIC        d2
+  C:0981H         PUBLIC        main
+  C:0A15H         SYMBOL        _?ix1000
+  -------         PROC          MAIN
+  -------         DO            
+  D:0008H         SYMBOL        seg
+  D:0012H         SYMBOL        i
+  D:0014H         SYMBOL        j
+  -------         ENDDO         
+  C:0981H         LINE#         5
+  C:0981H         LINE#         6
+  C:0994H         LINE#         8
+  C:0994H         LINE#         9
+  C:099AH         LINE#         10
+  C:09A0H         LINE#         11
+  C:09A2H         LINE#         12
+  C:09A4H         LINE#         13
+  C:09B6H         LINE#         14
+  C:09B8H         LINE#         15
+  C:09BBH         LINE#         16
+  C:09BDH         LINE#         17
+  C:09BFH         LINE#         18
+  C:09D1H         LINE#         19
+  C:09D3H         LINE#         20
+  C:09D6H         LINE#         21
+  C:09E7H         LINE#         22
+  -------         ENDPROC       MAIN
+  -------         PROC          DELAY
+  -------         DO            
+  D:0006H         SYMBOL        i
+  -------         ENDDO         
+  C:09FAH         LINE#         25
+  C:09FAH         LINE#         27
+  C:0A08H         LINE#         28
+  -------         ENDPROC       DELAY
+  -------         ENDMOD        2_DIGIT_0_99_REV
+
+  -------         MODULE        ?C?COPY
+  C:08D0H         PUBLIC        ?C?COPY
+  -------         ENDMOD        ?C?COPY
+
+  -------         MODULE        ?C?SIDIV
+  C:08F6H         PUBLIC        ?C?SIDIV
+  -------         ENDMOD        ?C?SIDIV
+
+  -------         MODULE        ?C?UIDIV
+  C:092CH         PUBLIC        ?C?UIDIV
+  -------         ENDMOD        ?C?UIDIV
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0092H BYTE ( 7%) *
+******************************************************************************
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/20/2026  22:20:50  PAGE 3
+
+
+
+Program Size: data=23.0 xdata=0 code=546
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

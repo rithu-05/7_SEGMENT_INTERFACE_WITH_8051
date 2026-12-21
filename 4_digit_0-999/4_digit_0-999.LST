@@ -1,0 +1,73 @@
+C51 COMPILER V9.53.0.0   4_DIGIT_0_999                                                     12/21/2026 09:04:41 PAGE 1   
+
+
+C51 COMPILER V9.53.0.0, COMPILATION OF MODULE 4_DIGIT_0_999
+OBJECT MODULE PLACED IN 4_digit_0-999.OBJ
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE 4_digit_0-999.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND TABS(2)
+
+line level    source
+
+   1          #include<reg51.h>
+   2          sbit d1 = P3 ^0;
+   3          sbit d2 = P3^1;
+   4          sbit d3 = P3 ^2;
+   5          sbit d4 = P3 ^ 3;
+   6          void delay();
+   7          void main(){
+   8   1        unsigned char seg[] = {
+   9   1          0x3F, 0x06, 0x5B, 0x4F, 0x66,
+  10   1          0x6D, 0x7D, 0x07, 0x7F, 0x6F};
+  11   1        unsigned int i,j,a,b,c,d;
+  12   1        while(1){
+  13   2          for(i =0;i<=9999;i++){
+  14   3            a = i /1000;
+  15   3            b = (i/100)%10;
+  16   3            c = (i /10)%10;
+  17   3            d = i%10;
+  18   3            for(j = 0;j<25;j++){
+  19   4              d1 = 1;
+  20   4              d2 = 1;
+  21   4              d3 = 1;
+  22   4              d4 = 1;
+  23   4              P2 = seg[a];
+  24   4              d1 = 0;
+  25   4              delay();
+  26   4              d1 = 1;
+  27   4              P2 = seg[b];
+  28   4              d2 = 0;
+  29   4              delay();
+  30   4              d2 = 1;
+  31   4              P2 = seg[c];
+  32   4              d3 = 0;
+  33   4              delay();
+  34   4              d3 =1;
+  35   4              P2 = seg[d];
+  36   4              d4 = 0;
+  37   4              delay();
+  38   4              d4 = 1;
+  39   4            }
+  40   3          }
+  41   2        }
+  42   1      }
+  43          void delay(){
+  44   1        unsigned int j;
+  45   1        for(j = 0;j<200;j++);
+  46   1      }
+  47          
+  48                  
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    226    ----
+   CONSTANT SIZE    =     10    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+C51 COMPILER V9.53.0.0   4_DIGIT_0_999                                                     12/21/2026 09:04:41 PAGE 2   
+
+   DATA SIZE        =   ----      22
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

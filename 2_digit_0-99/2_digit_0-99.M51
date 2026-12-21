@@ -1,0 +1,119 @@
+BL51 BANKED LINKER/LOCATER V6.22                                                        12/20/2026  21:55:17  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE 2_digit_0-99.obj TO 2_digit_0-99
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  2_digit_0-99.obj (2_DIGIT_0_99)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C_STARTUP)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?COPY)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?UIDIV)
+
+
+LINK MAP OF MODULE:  2_digit_0-99 (2_DIGIT_0_99)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     000EH     UNIT         _DATA_GROUP_
+            IDATA   0016H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     014BH     UNIT         ?C?LIB_CODE
+            CODE    094BH     0077H     UNIT         ?PR?MAIN?2_DIGIT_0_99
+            CODE    09C2H     000FH     UNIT         ?PR?DELAY?2_DIGIT_0_99
+            CODE    09D1H     000CH     UNIT         ?C_C51STARTUP
+            CODE    09DDH     000AH     UNIT         ?CO?2_DIGIT_0_99
+
+
+
+OVERLAY MAP OF MODULE:   2_digit_0-99 (2_DIGIT_0_99)
+
+
+SEGMENT                          DATA_GROUP 
+  +--> CALLED SEGMENT          START    LENGTH
+----------------------------------------------
+?C_C51STARTUP                  -----    -----
+  +--> ?PR?MAIN?2_DIGIT_0_99
+
+?PR?MAIN?2_DIGIT_0_99          0008H    000EH
+  +--> ?CO?2_DIGIT_0_99
+  +--> ?PR?DELAY?2_DIGIT_0_99
+
+
+
+SYMBOL TABLE OF MODULE:  2_digit_0-99 (2_DIGIT_0_99)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        2_DIGIT_0_99
+  C:0000H         SYMBOL        _ICE_DUMMY_
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/20/2026  21:55:17  PAGE 2
+
+
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  C:09C2H         PUBLIC        delay
+  B:00B0H.0       PUBLIC        d1
+  B:00B0H.1       PUBLIC        d2
+  C:094BH         PUBLIC        main
+  C:09DDH         SYMBOL        _?ix1000
+  -------         PROC          MAIN
+  -------         DO            
+  D:0008H         SYMBOL        seg
+  D:0012H         SYMBOL        i
+  D:0014H         SYMBOL        j
+  -------         ENDDO         
+  C:094BH         LINE#         5
+  C:094BH         LINE#         6
+  C:095EH         LINE#         8
+  C:095EH         LINE#         9
+  C:0963H         LINE#         10
+  C:0968H         LINE#         11
+  C:096AH         LINE#         12
+  C:096CH         LINE#         13
+  C:097EH         LINE#         14
+  C:0980H         LINE#         15
+  C:0983H         LINE#         16
+  C:0985H         LINE#         17
+  C:0987H         LINE#         18
+  C:0999H         LINE#         19
+  C:099BH         LINE#         20
+  C:099EH         LINE#         21
+  C:09AFH         LINE#         22
+  -------         ENDPROC       MAIN
+  -------         PROC          DELAY
+  -------         DO            
+  D:0006H         SYMBOL        k
+  -------         ENDDO         
+  C:09C2H         LINE#         25
+  C:09C2H         LINE#         27
+  C:09D0H         LINE#         28
+  -------         ENDPROC       DELAY
+  -------         ENDMOD        2_DIGIT_0_99
+
+  -------         MODULE        ?C?COPY
+  C:08D0H         PUBLIC        ?C?COPY
+  -------         ENDMOD        ?C?COPY
+
+  -------         MODULE        ?C?UIDIV
+  C:08F6H         PUBLIC        ?C?UIDIV
+  -------         ENDMOD        ?C?UIDIV
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0090H BYTE ( 7%) *
+******************************************************************************
+
+Program Size: data=23.0 xdata=0 code=490
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

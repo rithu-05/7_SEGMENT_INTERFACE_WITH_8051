@@ -1,0 +1,39 @@
+C51 COMPILER V9.53.0.0   1_DIGIT_0_9_SEG                                                   12/20/2026 17:33:27 PAGE 1   
+
+
+C51 COMPILER V9.53.0.0, COMPILATION OF MODULE 1_DIGIT_0_9_SEG
+OBJECT MODULE PLACED IN 1_DIGIT_0-9_SEG.OBJ
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE 1_DIGIT_0-9_SEG.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND TABS(2)
+
+line level    source
+
+   1          #include<reg51.h>
+   2          void delay();
+   3          void main(){
+   4   1        unsigned char seg[] = {0x3F , 0X06 , 0X5B, 0X4F , 0X66, 0X6D, 0X7D , 0X07, 0X7F , 0X6F};
+   5   1        while(1){
+   6   2          unsigned int i;
+   7   2          for(i = 0;i<10;i++){
+   8   3            P2 = seg[9-i];
+   9   3            delay();
+  10   3          }
+  11   2        }
+  12   1      }
+  13          void delay(){
+  14   1        unsigned int j;
+  15   1        for(j =0;j<35000;j++);
+  16   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     83    ----
+   CONSTANT SIZE    =     10    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----      12
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
